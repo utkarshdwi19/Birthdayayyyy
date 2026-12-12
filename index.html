@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>💙 A Little Something For You 💙</title>
+<style>
+  :root{
+    --bg1:#0a1f5c; --bg2:#1e5bd8; --bg3:#7ec8ff;
+    --card:rgba(255,255,255,.14); --text:#fff; --accent:#bfe6ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+    color:var(--text);
+    background:linear-gradient(160deg,var(--bg1),var(--bg2) 55%,var(--bg3));
+    background-attachment:fixed;
+    overflow-x:hidden;
+  }
+  body.eve{ --bg1:#041240; --bg2:#0d47c9; --bg3:#4fb3ff; }
+  #floaters{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  .floater{position:absolute;bottom:-60px;animation:rise linear infinite;opacity:.8}
+  @keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+  .eve-word{position:absolute;font-weight:800;color:rgba(255,255,255,.12);white-space:nowrap;animation:drift linear infinite}
+  @keyframes drift{from{transform:translateX(0)}to{transform:translateX(-60vw)}}
+  .page{display:none;position:relative;z-index:1;min-height:100vh;padding:28px 18px 60px;
+    flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+  .page.active{display:flex;animation:fade .7s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  h1{font-size:clamp(2rem,7vw,3.6rem);line-height:1.15;text-shadow:0 4px 18px rgba(0,0,40,.4)}
+  h2{font-size:clamp(1.4rem,5vw,2.2rem)}
+  p{font-size:clamp(1rem,3.6vw,1.25rem);line-height:1.7;max-width:620px}
+  .card{background:var(--card);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.3);
+    border-radius:24px;padding:24px;max-width:680px;width:100%;box-shadow:0 10px 40px rgba(0,0,50,.35)}
+  .card p{white-space:pre-line}
+  .timer{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .box{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:18px;
+    min-width:74px;padding:12px 8px}
+  .box b{display:block;font-size:clamp(1.8rem,8vw,2.8rem)}
+  .box span{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+  button{font:inherit;font-weight:700;font-size:1.1rem;padding:12px 30px;border:none;border-radius:999px;
+    background:#fff;color:#0d47c9;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,60,.35);transition:transform .15s}
+  button:hover{transform:scale(1.06)}
+  button.ghost{background:transparent;color:#fff;border:2px solid #fff}
+  input{font:inherit;font-size:1.3rem;text-align:center;letter-spacing:.2em;padding:12px 16px;width:100%;max-width:320px;
+    border-radius:16px;border:2px solid var(--accent);background:rgba(255,255,255,.95);color:#0a1f5c;outline:none}
+  .photo{width:min(86vw,360px);aspect-ratio:4/5;object-fit:cover;border-radius:22px;border:5px solid #fff;
+    box-shadow:0 10px 35px rgba(0,0,50,.5);background:rgba(255,255,255,.2)}
+  .duo{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+  .duo .photo{width:min(86vw,300px)}
+  .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+  .hint{background:rgba(0,0,60,.3);padding:12px 16px;border-radius:14px}
+  .big{font-size:clamp(2.4rem,11vw,5.5rem);font-weight:900;line-height:1.1;text-shadow:0 6px 24px rgba(0,0,60,.5)}
+  #modal{position:fixed;inset:0;background:rgba(0,10,50,.7);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+  #modal.show{display:flex}
+  #modal .card{max-width:380px;background:#fff;color:#0a1f5c;animation:pop .35s}
+  @keyframes pop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+  #music{position:fixed;top:12px;right:12px;z-index:60;padding:8px 14px;font-size:1rem}
+
+</style>
+</head>
+<body>
+
+<audio id="bgm" src="blue.mp3" loop preload="auto"></audio>
+<button id="music" title="Music on/off">🎵 Music</button>
+<div id="floaters"></div>
+
+<!-- PAGE 1: COUNTDOWN -->
+<section class="page" id="countdown">
+  <div style="font-size:3rem">💙🎂💙</div>
+  <h1>HAPPY BIRTHDAY 🎂 ✨</h1>
+  <p>MERI BABYYY KAAA BIRTHDAY AANE WALAA HAIIII TAB  💙🦋</p>
+  <div class="timer" data-timer></div>
+  <p>😃🎈💕</p>
+</section>
+
+<!-- PAGE 2: EVE MODE -->
+<section class="page" id="eve">
+  <div style="font-size:3rem">🎉💙🎉</div>
+  <h1>Happy eve 💙<br>Your Birthday Is Tomorrow! 🎂</h1>
+  <h2>🌟 Eve ✨ Eve 💫 Eve 🦋 Eve 💙</h2>
+  <p>Less than 24 hours to go, Eve! 🥳 Get ready for a very special day made just for you. 💕🫶</p>
+  <div class="timer" data-timer></div>
+  <h2>Happy Early Birthday, Eve! 🎈💙🐳</h2>
+</section>
+
+<!-- PAGE 3: PASSWORD -->
+<section class="page" id="password">
+  <div style="font-size:3rem">🔐💙🔐</div>
+  <h1>It's Your Birthday! 🎂🎉</h1>
+  <div class="card">
+    <p class="hint">💡 Hint: Wahi wali pyari si date , written as <b>DDMMYYYY</b> 🥰</p>
+    <br>
+    <form id="pwForm" class="row" style="flex-direction:column;align-items:center">
+      <input id="pw" type="password" inputmode="numeric" placeholder="Enter password 💙" autocomplete="off">
+      <button type="submit">Unlock 💌</button>
+    </form>
+  </div>
+</section>
+
+<!-- STORY PAGES -->
+<section class="page" id="s1">
+  <h2>💙📖</h2>
+  <img class="photo" src="photos/photo1.jpg" alt="Our photo 1">
+  <div class="card"><p id="t1">Happpyyyyyy birthdayayyyyyyy ruhiiiiiiii meriiiiii pyarriiii bhonduuuu rabbitt 🥰🥰💗💗💗💗
+Sach bolu to aaj mere liyee bahut special din haii kyuki aaj meriii babyyy meri sabse jada favorite aur duniya ki sabse most cutest ladki ka birthday haii 
+Jab mai pichhle saal ko yaad krta hu yaani 14 december 2025 tab humare relationship ko sirf 97 din huye thee aur us time humari sath mei bahut kam memories thi pr aaj mujhe vishwas hi nhi hota ki humare relationship ko 462 dinn hoo gyee lagbhag 1 saal aur 2.5 months 
+Is saal mei humne bahut saari memories banayii sath mei farewell enjoy kiya sath mei teachers bane the aur wo selfie Li thi sath mei educational trip pr gye the waha maje kre the  aur picnic ka to kya hi kahna sabse jada masti to us din kri thi aurr aapne mujhe mast wale jhoole pr propose kiya tha aur maine haa bola thaa
+Aur humne sath mei apne relationship mei bahut saare ups and downs dekhe</p></div>
+  <button data-go="s2">Next 💙➡️</button>
+</section>
+
+<section class="page" id="s2">
+  <h2>🦋💙</h2>
+  <img class="photo" src="photos/photo2.jpg" alt="Our photo 2">
+  <div class="card"><p id="t2">Humari kai baar ladaiya hui chhoti noti nok jhok bhi hui kabhi baate bahut kharab Hui pr sbse best baat h ki humne ek doosre ka sath nhi chhoda aur last mei ek doosre ko hi choose Kiya aur ye hi cheej hume doosro se alag aur special banati h 
+Aurrr school ke wo moments jab humare random eye contact hote h wo to alag hi level ke hote h aur jab aap mujhe dekh ke smile krte ho tab to mera poora din bn jaata h 
+Aur to aur jab aap haste ho ya to meri baato pr ya kisi ki bhi to aap to mera dil hi chura lete ho aur jab aap majak majak mei gussa hote aur mujhe daant te ho tab bhi itniii pyarii lgti ho man krta h kha jau 
+Haa Aisa nhi h ki mujhe aapki daant se dar nhi lgta 
+Mujhe dar lagta h pr aapki daant mei bhi ek alag pyar h</p></div>
+  <div class="row"><button class="ghost" data-go="s1">⬅️ Back</button><button data-go="s3">Next 💙➡️</button></div>
+</section>
+
+<section class="page" id="s3">
+  <h2>🌊💙</h2>
+  <img class="photo" src="photos/photo3.jpg" alt="Our photo 3">
+  <div class="card"><p id="t3">Aap meri jindagi ka sbse best part hoo meri bhonduuu rabbit aur mai dil se chahta hu ki aap humesha khush raho aur aapke saare dukh gayab ho jaye aur aap kabhi na ro apne saare sapne poore kro aur apna khud ka ghar banaooo aurr blue paint kroo aur mujhe bhi rkhna us ghar mei  aur humara ye pyara sa relationship humesha chalta rhe
+Chahe kitne bhi din beet jaaye ya bhale kitne hi mod aaye mera pyar aapke liye humesha wahi rhega aur ulta aur jada badhegaa 
+Happyyyy birthday shonaaaa jaanuuuu babyyyy babuuuu ruhiiii pratibhaaaaaaaaa I loveeee youuuuuuuuuu soooooo muchhhhhhhh 🥰🥰💗💗💗💗💗🫂🫂🫂🫂🫂🫂🫂🫂🫂🫂🫂🫂🫂</p></div>
+  <div class="row"><button class="ghost" data-go="s2">⬅️ Back</button><button data-go="s4">Next 💙➡️</button></div>
+</section>
+
+<section class="page" id="s4">
+  <h2>👩‍❤️‍👨💙✨</h2>
+  <div class="duo">
+    <img class="photo" src="photos/duo1.jpg" alt="Us together 1">
+    <img class="photo" src="photos/duo2.jpg" alt="Us together 2">
+  </div>
+  <p>You and me, always 🫶💕</p>
+  <div class="row"><button class="ghost" data-go="s3">⬅️ Back</button><button data-go="final">Next 💙➡️</button></div>
+</section>
+
+<section class="page" id="final">
+  <div style="font-size:3rem">🎂🎈💙🎈🎂</div>
+  <div class="big">Happy Birthday<br>Pratibha! 💙</div>
+  <div class="big" style="font-size:clamp(1.8rem,8vw,3.8rem)">I Love You So Much 💕🥰</div>
+  <p>You are my favorite person, my sunshine, my blue sky. 🌤️💙 Forever yours 🫶✨🦋</p>
+  <div style="font-size:2.2rem">💙💖💙💖💙💖💙</div>
+  <button class="ghost" data-go="s1">↺ Read again 💙</button>
+</section>
+
+<!-- WRONG PASSWORD POPUP -->
+<div id="modal">
+  <div class="card">
+    <div style="font-size:3rem">☹️🥀</div>
+    <h2>Oh, you probably made a mistake…</h2>
+    <p>Shayad bhondu aapne thodi si mistake krdi💙</p><br>
+    <button id="closeModal" style="background:#0d47c9;color:#fff">Try again 💙</button>
+  </div>
+</div>
+
+<script>
+/* ============ SETTINGS (edit these) ============ */
+const BIRTHDAY   = new Date(2026, 11, 14, 0, 0, 0); // Dec 14, 2026, 12:00 AM (her device's local time)
+const PASSWORD   = "25092025";
+const EVE_NAME   = "Eve";  // word shown in the "24 hours left" mode
+/* ================================================ */
+
+const $ = s => document.querySelector(s);
+const pages = document.querySelectorAll(".page");
+let stage = "countdown";   // countdown | eve | password | story
+let shown = null;
+
+function show(id){
+  pages.forEach(p => p.classList.toggle("active", p.id === id));
+  shown = id;
+  window.scrollTo(0,0);
+}
+
+function phase(){
+  const ms = BIRTHDAY - new Date();
+  if (ms <= 0) return "password";
+  if (ms <= 86400000) return "eve";
+  return "countdown";
+}
+
+function pad(n){return String(n).padStart(2,"0")}
+function renderTimer(ms){
+  ms = Math.max(0, ms);
+  const under24 = ms <= 86400000;
+  const d = Math.floor(ms/86400000), h = under24 ? Math.floor(ms/3600000) : Math.floor(ms/3600000)%24,
+        m = Math.floor(ms/60000)%60, s = Math.floor(ms/1000)%60;
+  const parts = (under24 ? [] : [["Days",d]]).concat([["Hours",h],["Minutes",m],["Seconds",s]]);
+  const html = parts
+    .map(([l,v]) => `<div class="box"><b>${pad(v)}</b><span>${l}</span></div>`).join("");
+  document.querySelectorAll("[data-timer]").forEach(t => t.innerHTML = html);
+}
+
+function tick(){
+  if (stage === "story") return;
+  const p = phase();
+  document.body.classList.toggle("eve", p === "eve");
+  if (p === "eve") makeEveWords();
+  if (shown !== p) show(p);
+  stage = p;
+  renderTimer(BIRTHDAY - new Date());
+}
+
+/* ---- Floating emojis ---- */
+const EMOJIS = ["💙","💖","🦋","✨","🎈","🐳","💎","🌊","🥰","💫","🫧"];
+const fl = $("#floaters");
+for (let i=0;i<22;i++){
+  const e = document.createElement("div");
+  e.className = "floater";
+  e.textContent = EMOJIS[i % EMOJIS.length];
+  e.style.left = Math.random()*100 + "vw";
+  e.style.fontSize = (16 + Math.random()*26) + "px";
+  e.style.animationDuration = (9 + Math.random()*10) + "s";
+  e.style.animationDelay = (-Math.random()*15) + "s";
+  fl.appendChild(e);
+}
+let eveMade = false;
+function makeEveWords(){
+  if (eveMade) return; eveMade = true;
+  for (let i=0;i<14;i++){
+    const w = document.createElement("div");
+    w.className = "eve-word";
+    w.textContent = `${EVE_NAME} 💙 ${EVE_NAME} ✨ ${EVE_NAME} 🦋 ${EVE_NAME} 💙 ${EVE_NAME}`;
+    w.style.top = (i*7.5) + "vh";
+    w.style.left = (i%2 ? 0 : 20) + "vw";
+    w.style.fontSize = (22 + (i%4)*10) + "px";
+    w.style.animationDuration = (30 + i*3) + "s";
+    fl.appendChild(w);
+  }
+}
+
+/* ---- Password ---- */
+$("#pwForm").addEventListener("submit", e => {
+  e.preventDefault();
+  if ($("#pw").value.trim() === PASSWORD){
+    stage = "story"; document.body.classList.remove("eve"); show("s1");
+  } else {
+    $("#modal").classList.add("show"); $("#pw").value = "";
+  }
+});
+$("#closeModal").onclick = () => { $("#modal").classList.remove("show"); $("#pw").focus(); };
+
+/* ---- Next / Back buttons ---- */
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => show(b.dataset.go));
+
+/* ---- Photos: friendly placeholder if a file is missing ---- */
+document.querySelectorAll("img.photo").forEach(img => img.onerror = () => {
+  img.onerror = null;
+  img.src = "data:image/svg+xml;utf8," + encodeURIComponent(
+   `<svg xmlns='http://www.w3.org/2000/svg' width='400' height='500'><rect width='100%' height='100%' fill='#5aa9ff'/><text x='50%' y='50%' font-size='60' text-anchor='middle'>💙📸</text></svg>`);
+});
+
+/* ---- Background music ---- */
+const bgm = $("#bgm"), mbtn = $("#music");
+let wantMusic = true;
+function startMusic(){ if (!wantMusic) return; bgm.volume = .6; bgm.play().then(removeUnlock).catch(()=>{}); }
+function removeUnlock(){ ["click","touchstart","keydown"].forEach(ev => document.removeEventListener(ev, startMusic)); }
+["click","touchstart","keydown"].forEach(ev => document.addEventListener(ev, startMusic, {once:false}));
+startMusic(); // browsers may block this until her first tap
+mbtn.onclick = e => {
+  e.stopPropagation();
+  if (bgm.paused){ wantMusic = true; bgm.play(); mbtn.textContent = "🎵 Music"; }
+  else { wantMusic = false; bgm.pause(); mbtn.textContent = "🔇 Muted"; }
+};
+
+tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>
